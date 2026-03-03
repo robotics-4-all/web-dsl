@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-dsl"
+version = "0.1.0"
+description = "Domain-Specific Language for creating web applications"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Gkountras Ioannis", email = "gkountrasioannis@gmail.com" },
+]
+keywords = ["webdsl", "dsl", "web", "textx", "code-generation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: JavaScript",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "textX>=4.0.0",
+    "click",
+    "Jinja2>=3.1.0",
+    "rich",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "pydantic>=2.0",
+    "python-multipart",
+    "websockets",
+    "commlib-py",
+    "docker",
+    "requests",
+    "httpx",
+    "PyYAML",
+    "ujson",
+    "passlib",
+    "aiosqlite",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["wheel", "twine", "ruff"]
+test = ["pytest", "pytest-cov", "coverage"]
+goaldsl = ["goaldsl @ git+https://github.com/robotics-4-all/goal-dsl.git@v0.2.0"]
+
+[project.urls]
+Repository = "https://github.com/giannisgkountras/web-dsl"
+
+[project.scripts]
+webdsl = "web_dsl.cli.cli:main"
+
+[project.entry-points."textx_languages"]
+web_dsl = "web_dsl:web_dsl_language"
+
+[project.entry-points."textx_generators"]
+webdsl_gen = "web_dsl:generate"
+
+[tool.setuptools.packages.find]
+include = ["web_dsl*"]
+
+[tool.setuptools.package-data]
+"web_dsl.grammar" = ["*.tx"]
+"web_dsl.templates" = ["**/*.jinja"]
+"web_dsl" = [
+    "base/**/*",
+    "examples/**/*.wdsl",
+    "examples/**/*.goal",
+    "examples/**/*.yaml",
+    "examples/**/*.yml",
+    "assets/**/*",
+    "syntax-highlighting/**/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 80
